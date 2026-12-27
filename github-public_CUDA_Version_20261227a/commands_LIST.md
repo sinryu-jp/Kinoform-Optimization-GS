@@ -21,9 +21,9 @@
 | `run` | 実行を開始するために必要なキーワード | 必須 |
 | `CUDA` | GS反復最適化をCUDA / cuFFTの倍精度演算で実行 | CPU（OpenMP） |
 | `FULLGS` | 非対応（指定時エラー） | — |
-| `MRAF=0.50` | MRAF法を選択し、混合パラメータ $m$ を指定。`MRAF` のみなら $m=0.50$。値は0.01～0.99に制限 | `GS-$\beta$` 法 |
-| `BETA=2.05` | GS-$\beta$ 法の緩和係数 $\beta$ を指定 | `GS_BETA_VAL`（2.05） |
-| `ITER=119` | 最適化の反復回数を指定（1以上。小数は四捨五入） | GS-$\beta$（$\beta>1.01$）: 90回、GS-$\beta$（$\beta\le1.01$）/ MRAF: 119回 |
+| `MRAF=0.50` | MRAF法を選択し、混合パラメータ $m$ を指定。`MRAF` のみなら $m=0.50$。値は0.01～0.99に制限 | `GS-β` 法 |
+| `BETA=2.05` | GS-β 法の緩和係数 $\beta$ を指定 | `GS_BETA_VAL`（2.05） |
+| `ITER=119` | 最適化の反復回数を指定（1以上。小数は四捨五入） | GS-β（β>1.01）: 90回、GS-β（β<1.01）/ MRAF: 119回 |
 | `DUMMY60` / `DUMMY75` | 非対応（指定時エラー） | 信号領域は上半分の192行 |
 | `PRISM_X=24` / `PRISM_Y=24` | 光学再生用プリズム項のX / Y方向シフト量を画素単位で指定（整数に四捨五入） | 0（オンアクシス） |
 | `nomed` | 中央値補正を無効化し、補正なしで評価 | 中央値補正あり |
@@ -49,12 +49,12 @@ CUDA対応はRelease x64で有効です。CUDA Toolkit 13.5と対応するNVIDIA
 
 | 用途 | 実行コマンド例 |
 | :--- | :--- |
-| CUDA版GS-$\beta$ | `run CUDA BETA=2.05 ITER=90 nomed CLIPSR` |
+| CUDA版GS-β | `run CUDA BETA=2.05 ITER=90 nomed CLIPSR` |
 | CUDA版MRAF | `run CUDA MRAF=0.50 ITER=119 nomed CLIPSR` |
-| 比較2：MRAF トレードオフ曲線（$m$ スイープ） | `run MRAF=0.30 ITER=119 nomed` ～ `run MRAF=0.90 ITER=119 nomed`（0.1刻み） |
-| 比較3：提案法（$\beta=1.0$ 標準置換） | `run BETA=1.00 ITER=119 nomed save` / `run BETA=1.00 ITER=119 save` |
-| 比較4：提案法（$\beta=2.05$ 過緩和・推奨） | `run BETA=2.05 ITER=90 nomed save` / `run BETA=2.05 ITER=90 save` |
-| 比較5：$\beta$ スイープ（発散境界の検証） | `run BETA=1.50 ITER=90 nomed`（1.80 / 2.00 / 2.05 / 2.10 等） |
+| 比較2：MRAF トレードオフ曲線（ $m$スイープ） | `run MRAF=0.30 ITER=119 nomed` ～ `run MRAF=0.90 ITER=119 nomed`（0.1刻み） |
+| 比較3：提案法（β=1.0 標準置換） | `run BETA=1.00 ITER=119 nomed save` / `run BETA=1.00 ITER=119 save` |
+| 比較4：提案法（β=2.05 過緩和・推奨） | `run BETA=2.05 ITER=90 nomed save` / `run BETA=2.05 ITER=90 save` |
+| 比較5：β スイープ（発散境界の検証） | `run BETA=1.50 ITER=90 nomed`（1.80 / 2.00 / 2.05 / 2.10 等） |
 | 光学再生用パターン生成（プリズム項あり） | `run BETA=2.05 ITER=90 PRISM_Y=24 nomed save`（他手法も同一 `PRISM_Y` で統一） |
 
 ---

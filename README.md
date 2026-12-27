@@ -295,6 +295,8 @@ If you find this code useful in your research, please consider citing our prepri
   * Enabled higher-precision evaluation than conventional methods by combining median and LSQ gain/offset corrections.
 * **2026-10-26**
   * Added the Usage.
+* **2026-12-27**
+  * Added CUDA-enabled code and related files.
 ---
 
 ## LICENSE
@@ -365,6 +367,8 @@ https://github.com/user-attachments/assets/aec17871-8b15-4289-87c3-1767eef83cc8
   * **Visual Studioプロジェクトファイルの追加:**　新しく `msvc` という名前のフォルダーを作成し、コンパイル環境構築のために `.sln`、`.vcxproj`、`.vcxproj.filters` の3つのファイルを追加しました。
 * **2026-10-26**
   * **概要の新規仕様の追加**
+* **2026-12-27**
+  * CUDAに対応したコード等を公開しました。
 ---
 ## ライセンス (License)
 
